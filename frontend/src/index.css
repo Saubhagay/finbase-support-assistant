@@ -1,0 +1,288 @@
+:root {
+  --ink: #1c2421;
+  --muted: #5d6964;
+  --line: #d9dfdc;
+  --wash: #f3f6f4;
+  --green: #1b5e46;
+  --amber: #8a5a00;
+  font: 16px/1.55 system-ui, 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.app.with-panel {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header .brand {
+  color: var(--green);
+  font-weight: 700;
+}
+
+header .link {
+  margin-left: auto;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem max(1.5rem, calc((100% - 680px) / 2));
+}
+
+.topics h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.topics > p {
+  margin: 0.4rem 0 1.75rem;
+  color: var(--muted);
+}
+
+.topics ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.topics button {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  width: 100%;
+  padding: 0.8rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+
+.topics button:hover {
+  background: var(--wash);
+}
+
+.topics button span {
+  font-weight: 600;
+}
+
+.question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 1rem auto;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  margin-bottom: 2.25rem;
+}
+
+.answer > p + p,
+.answer > ul {
+  margin-top: 0.6rem;
+}
+
+.answer > ul {
+  padding-left: 1.2rem;
+}
+
+.answer.not_found,
+.answer.passages_only {
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--line);
+}
+
+.answer.passages_only {
+  border-color: var(--amber);
+}
+
+.searched,
+.pending {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sources {
+  margin-top: 0.9rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sources button {
+  padding: 0.2rem 0.3rem;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+}
+
+.sources button:hover,
+.sources button[aria-pressed='true'] {
+  background: var(--wash);
+  color: var(--green);
+}
+
+.sources strong {
+  margin-right: 0.3rem;
+  font-weight: 600;
+}
+
+.error {
+  color: #a3271c;
+}
+
+.composer {
+  display: flex;
+  gap: 0.6rem;
+  padding: 1rem max(1.5rem, calc((100% - 680px) / 2)) 1.5rem;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #9aa6a1;
+  border-radius: 6px;
+}
+
+.composer button {
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+.composer button:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+aside {
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-left: 1px solid var(--line);
+  background: var(--wash);
+  font-size: 0.9rem;
+}
+
+aside .close {
+  float: right;
+}
+
+aside h2 {
+  font-size: 1.05rem;
+}
+
+aside .note {
+  margin-top: 0.9rem;
+  color: var(--amber);
+}
+
+aside .excerpt {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+aside .excerpt p + p {
+  margin-top: 0.6rem;
+}
+
+aside dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  margin-bottom: 1rem;
+}
+
+aside dt {
+  color: var(--muted);
+}
+
+aside a {
+  color: var(--green);
+}
+
+@media (max-width: 860px) {
+  .app.with-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside {
+    position: fixed;
+    inset: auto 0 0;
+    max-height: 75dvh;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    box-shadow: 0 -8px 30px rgb(0 0 0 / 15%);
+  }
+
+  .topics button {
+    grid-template-columns: 1fr;
+  }
+}
